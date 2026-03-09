@@ -1,0 +1,786 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Abbas Enterprises Mine and Mineral - Pakistan's Trusted Mining Partner</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+        }
+
+        /* Navigation */
+        nav {
+            background: linear-gradient(135deg, #1a472a 0%, #2d5a3d 100%);
+            padding: 1rem 2rem;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            flex-wrap: wrap;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: 600;
+            transition: color 0.3s ease;
+        }
+
+        nav a:hover {
+            color: #ffd700;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, #1a472a 0%, #2d5a3d 100%);
+            color: white;
+            padding: 6rem 2rem;
+            text-align: center;
+            background-image: url('images/GyEOuewTGbHh.jpg');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            position: relative;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(26, 71, 42, 0.85);
+            z-index: 1;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            margin-bottom: 2rem;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.3);
+        }
+
+        .cta-button {
+            display: inline-block;
+            background: #ffd700;
+            color: #1a472a;
+            padding: 1rem 2.5rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+        }
+
+        .cta-button:hover {
+            background: #ffed4e;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        /* About Section */
+        .about {
+            padding: 4rem 2rem;
+            background: #f8f9fa;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+            color: #1a472a;
+            position: relative;
+            padding-bottom: 1rem;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 4px;
+            background: linear-gradient(90deg, #ffd700, #ff8c00);
+            border-radius: 2px;
+        }
+
+        .about-content {
+            max-width: 1000px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: center;
+        }
+
+        .about-text h3 {
+            color: #1a472a;
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+        }
+
+        .about-text p {
+            margin-bottom: 1rem;
+            color: #555;
+            line-height: 1.8;
+        }
+
+        .about-stats {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+        }
+
+        .stat-box {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 10px;
+            text-align: center;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+            border-left: 4px solid #ffd700;
+        }
+
+        .stat-box h4 {
+            color: #ffd700;
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-box p {
+            color: #666;
+            font-size: 0.95rem;
+        }
+
+        /* Minerals Section */
+        .minerals {
+            padding: 4rem 2rem;
+            background: white;
+        }
+
+        .minerals-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .mineral-card {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            border-top: 4px solid #ffd700;
+        }
+
+        .mineral-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+        }
+
+        .mineral-image {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            background: #f0f0f0;
+        }
+
+        .mineral-info {
+            padding: 1.5rem;
+        }
+
+        .mineral-info h3 {
+            color: #1a472a;
+            margin-bottom: 0.5rem;
+        }
+
+        .mineral-info p {
+            color: #666;
+            font-size: 0.95rem;
+            margin-bottom: 1rem;
+        }
+
+        .mineral-badge {
+            display: inline-block;
+            background: #ffd700;
+            color: #1a472a;
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: bold;
+        }
+
+        /* Services Section */
+        .services {
+            padding: 4rem 2rem;
+            background: #f8f9fa;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .service-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 10px;
+            text-align: center;
+            box-shadow: 0 3px 15px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+            border-top: 4px solid #ff8c00;
+        }
+
+        .service-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+            border-top-color: #ffd700;
+        }
+
+        .service-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .service-card h3 {
+            color: #1a472a;
+            margin-bottom: 1rem;
+            font-size: 1.3rem;
+        }
+
+        .service-card p {
+            color: #666;
+            line-height: 1.6;
+        }
+
+        /* Gallery Section */
+        .gallery {
+            padding: 4rem 2rem;
+            background: white;
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .gallery-item {
+            position: relative;
+            overflow: hidden;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            aspect-ratio: 1;
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.3s ease;
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.1);
+        }
+
+        .gallery-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(26, 71, 42, 0.8);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .gallery-item:hover .gallery-overlay {
+            opacity: 1;
+        }
+
+        .gallery-overlay p {
+            color: white;
+            font-weight: bold;
+            text-align: center;
+        }
+
+        /* Contact Section */
+        .contact {
+            padding: 4rem 2rem;
+            background: linear-gradient(135deg, #1a472a 0%, #2d5a3d 100%);
+            color: white;
+        }
+
+        .contact-content {
+            max-width: 1000px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+        }
+
+        .contact-info h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1.5rem;
+            color: #ffd700;
+        }
+
+        .contact-item {
+            margin-bottom: 2rem;
+        }
+
+        .contact-item strong {
+            display: block;
+            color: #ffd700;
+            margin-bottom: 0.5rem;
+        }
+
+        .contact-item p {
+            color: #ddd;
+            line-height: 1.6;
+        }
+
+        .contact-form {
+            background: rgba(255,255,255,0.1);
+            padding: 2rem;
+            border-radius: 10px;
+            backdrop-filter: blur(10px);
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: #ffd700;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 0.8rem;
+            border: none;
+            border-radius: 5px;
+            font-family: inherit;
+            font-size: 1rem;
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(255,215,0,0.3);
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 1rem;
+            background: #ffd700;
+            color: #1a472a;
+            border: none;
+            border-radius: 5px;
+            font-weight: bold;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .submit-btn:hover {
+            background: #ffed4e;
+            transform: translateY(-2px);
+        }
+
+        /* Footer */
+        footer {
+            background: #0f2818;
+            color: white;
+            text-align: center;
+            padding: 2rem;
+            border-top: 4px solid #ffd700;
+        }
+
+        footer p {
+            margin-bottom: 0.5rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .hero p {
+                font-size: 1rem;
+            }
+
+            .about-content {
+                grid-template-columns: 1fr;
+            }
+
+            .contact-content {
+                grid-template-columns: 1fr;
+            }
+
+            nav ul {
+                gap: 1rem;
+                font-size: 0.9rem;
+            }
+
+            .section-title {
+                font-size: 1.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <ul>
+            <li><a href="#home">Home</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#minerals">Minerals</a></li>
+            <li><a href="#services">Services</a></li>
+            <li><a href="#gallery">Gallery</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <h1>Abbas Enterprises Mine and Mineral</h1>
+            <p>Pakistan's Most Trusted Mining Partner for 15+ Years</p>
+            <p style="font-size: 1.1rem; margin-bottom: 2rem;">Copper • Gold • Antimony • Geological Surveys • Heavy Machinery • Expert Consultancy</p>
+            <a href="#contact" class="cta-button">Contact Us Today</a>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about" id="about">
+        <h2 class="section-title">About Abbas Enterprises</h2>
+        <div class="about-content">
+            <div class="about-text">
+                <h3>15 Years of Excellence in Mining</h3>
+                <p>Abbas Enterprises is Pakistan's most trustworthy mining and minerals company with over 15 years of proven experience in the industry. We operate across 28 different drilling sites throughout Pakistan, extracting and trading premium quality minerals.</p>
+                <p>Our comprehensive services include geological surveys, mineral sales and purchases, heavy machinery provision, experienced labor and engineering teams, and consultancy services for new investors seeking to enter the mining sector.</p>
+                <p>We pride ourselves on our integrity, expertise, and commitment to delivering the highest quality minerals and services to our clients worldwide.</p>
+            </div>
+            <div class="about-stats">
+                <div class="stat-box">
+                    <h4>15+</h4>
+                    <p>Years of Experience</p>
+                </div>
+                <div class="stat-box">
+                    <h4>28</h4>
+                    <p>Active Drilling Sites</p>
+                </div>
+                <div class="stat-box">
+                    <h4>100%</h4>
+                    <p>Trustworthy Service</p>
+                </div>
+                <div class="stat-box">
+                    <h4>24/7</h4>
+                    <p>Customer Support</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Minerals Section -->
+    <section class="minerals" id="minerals">
+        <h2 class="section-title">Minerals We Deal In</h2>
+        <div class="minerals-grid">
+            <div class="mineral-card">
+                <img src="images/siWyi8NY69qu.jpg" alt="Copper Ore" class="mineral-image">
+                <div class="mineral-info">
+                    <h3>Copper</h3>
+                    <p>High-grade copper ore extracted from our premium mining sites. Perfect for industrial and manufacturing applications.</p>
+                    <span class="mineral-badge">Premium Grade</span>
+                </div>
+            </div>
+
+            <div class="mineral-card">
+                <img src="images/lcOZ1rJts0sq.jpg" alt="Gold Ore" class="mineral-image">
+                <div class="mineral-info">
+                    <h3>Gold</h3>
+                    <p>Pure gold specimens and ore from our exclusive mining operations. Certified quality for jewelry and investment purposes.</p>
+                    <span class="mineral-badge">Certified</span>
+                </div>
+            </div>
+
+            <div class="mineral-card">
+                <img src="images/VXLFqoRcBGOl.png" alt="Antimony" class="mineral-image">
+                <div class="mineral-info">
+                    <h3>Antimony</h3>
+                    <p>Industrial-grade antimony for various manufacturing applications. Sourced from our dedicated mining operations.</p>
+                    <span class="mineral-badge">Industrial</span>
+                </div>
+            </div>
+
+            <div class="mineral-card">
+                <img src="images/5yl9zoBZK6VK.jpg" alt="Hematite" class="mineral-image">
+                <div class="mineral-info">
+                    <h3>Hematite & Iron Ore</h3>
+                    <p>Rich iron ore deposits perfect for steel production and industrial applications. Consistent quality guaranteed.</p>
+                    <span class="mineral-badge">High Quality</span>
+                </div>
+            </div>
+
+            <div class="mineral-card">
+                <img src="images/6LLxriuX39xd.png" alt="Various Minerals" class="mineral-image">
+                <div class="mineral-info">
+                    <h3>Mixed Minerals</h3>
+                    <p>Diverse mineral collection including rare earth elements and specialty minerals for specialized applications.</p>
+                    <span class="mineral-badge">Specialty</span>
+                </div>
+            </div>
+
+            <div class="mineral-card">
+                <img src="images/E1AXjqnd1WQq.jpg" alt="Mineral Extraction" class="mineral-image">
+                <div class="mineral-info">
+                    <h3>Custom Extraction</h3>
+                    <p>We provide custom mineral extraction services tailored to your specific industrial requirements and specifications.</p>
+                    <span class="mineral-badge">Custom</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section class="services" id="services">
+        <h2 class="section-title">Our Comprehensive Services</h2>
+        <div class="services-grid">
+            <div class="service-card">
+                <div class="service-icon">⛏️</div>
+                <h3>Geological Surveys</h3>
+                <p>Professional geological surveys and site assessments to identify mineral deposits and evaluate mining potential.</p>
+            </div>
+
+            <div class="service-card">
+                <div class="service-icon">💼</div>
+                <h3>Mineral Trading</h3>
+                <p>Buy and sell premium quality minerals. We handle both bulk orders and specialized mineral requirements.</p>
+            </div>
+
+            <div class="service-card">
+                <div class="service-icon">👷</div>
+                <h3>Expert Labor & Engineers</h3>
+                <p>Experienced mining engineers, skilled laborers, and technical staff for all your mining operations.</p>
+            </div>
+
+            <div class="service-card">
+                <div class="service-icon">🏗️</div>
+                <h3>Machinery & Equipment</h3>
+                <p>Sale and rental of heavy mining machinery, drilling equipment, and specialized tools for mining operations.</p>
+            </div>
+
+            <div class="service-card">
+                <div class="service-icon">💡</div>
+                <h3>Investor Consultancy</h3>
+                <p>Complete guidance for new investors including lease acquisition, permits, and operational planning.</p>
+            </div>
+
+            <div class="service-card">
+                <div class="service-icon">📋</div>
+                <h3>Lease & Permit Assistance</h3>
+                <p>We help secure mining leases and obtain necessary permits and documentation for mining operations.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section class="gallery" id="gallery">
+        <h2 class="section-title">Mining Operations Gallery</h2>
+        <div class="gallery-grid">
+            <div class="gallery-item">
+                <img src="images/GyEOuewTGbHh.jpg" alt="Mining Site">
+                <div class="gallery-overlay">
+                    <p>Active Mining Site</p>
+                </div>
+            </div>
+
+            <div class="gallery-item">
+                <img src="images/7DWVobElTNxB.jpg" alt="Heavy Machinery">
+                <div class="gallery-overlay">
+                    <p>Heavy Machinery Operations</p>
+                </div>
+            </div>
+
+            <div class="gallery-item">
+                <img src="images/f2L9kOrHE9NR.jpg" alt="Excavator">
+                <div class="gallery-overlay">
+                    <p>Mining Excavators</p>
+                </div>
+            </div>
+
+            <div class="gallery-item">
+                <img src="images/Ctd0CjgprKpp.webp" alt="Warehouse">
+                <div class="gallery-overlay">
+                    <p>Storage & Warehousing</p>
+                </div>
+            </div>
+
+            <div class="gallery-item">
+                <img src="images/CawAhpZp0ndJ.jpeg" alt="Mining Workers">
+                <div class="gallery-overlay">
+                    <p>Skilled Mining Team</p>
+                </div>
+            </div>
+
+            <div class="gallery-item">
+                <img src="images/SQARLVWJp014.jpg" alt="Operations">
+                <div class="gallery-overlay">
+                    <p>Professional Operations</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact" id="contact">
+        <h2 class="section-title" style="color: white;">Get In Touch</h2>
+        <div class="contact-content">
+            <div class="contact-info">
+                <h3>Contact Information</h3>
+                
+                <div class="contact-item">
+                    <strong>📞 Phone</strong>
+                    <p>+92 321 9133730</p>
+                </div>
+
+                <div class="contact-item">
+                    <strong>💬 WhatsApp</strong>
+                    <p>+92 321 9133730</p>
+                </div>
+
+                <div class="contact-item">
+                    <strong>📧 Email</strong>
+                    <p>jehangrialam@gmail.com</p>
+                </div>
+
+                <div class="contact-item">
+                    <strong>📍 Office Address</strong>
+                    <p>Dean's Trade Center<br>Office No. FF 22, 1st Floor<br>Peshawar Cantt<br>Pakistan</p>
+                </div>
+
+                <div class="contact-item">
+                    <strong>⏰ Availability</strong>
+                    <p>Available 24/7 for consultations and inquiries</p>
+                </div>
+            </div>
+
+            <form class="contact-form" onsubmit="handleSubmit(event)">
+                <div class="form-group">
+                    <label for="name">Your Name</label>
+                    <input type="text" id="name" name="name" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="email">Email Address</label>
+                    <input type="email" id="email" name="email" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="phone">Phone Number</label>
+                    <input type="tel" id="phone" name="phone" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="message">Message</label>
+                    <textarea id="message" name="message" required></textarea>
+                </div>
+
+                <button type="submit" class="submit-btn">Send Message</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2026 Abbas Enterprises Mine and Mineral. All rights reserved.</p>
+        <p>Pakistan's Trusted Mining Partner Since 2011</p>
+        <p style="margin-top: 1rem; font-size: 0.9rem; color: #aaa;">Copper • Gold • Antimony • Geological Surveys • Heavy Machinery • Expert Consultancy</p>
+    </footer>
+
+    <script>
+        function handleSubmit(event) {
+            event.preventDefault();
+            const name = document.getElementById('name').value;
+            const email = document.getElementById('email').value;
+            const phone = document.getElementById('phone').value;
+            const message = document.getElementById('message').value;
+            
+            // Create mailto link
+            const mailtoLink = `mailto:jehangrialam@gmail.com?subject=New Inquiry from ${encodeURIComponent(name)}&body=Name: ${encodeURIComponent(name)}%0AEmail: ${encodeURIComponent(email)}%0APhone: ${encodeURIComponent(phone)}%0A%0AMessage:%0A${encodeURIComponent(message)}`;
+            
+            window.location.href = mailtoLink;
+            
+            // Reset form
+            document.querySelector('.contact-form').reset();
+        }
+
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>

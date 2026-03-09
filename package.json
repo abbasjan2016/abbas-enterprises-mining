@@ -1,0 +1,13 @@
+{
+  "name": "abbas-enterprises-mining",
+  "version": "1.0.0",
+  "description": "Abbas Enterprises Mine and Mineral - Professional Mining Website",
+  "main": "index.html",
+  "scripts": {
+    "build": "echo 'Static site - no build needed'",
+    "start": "python3 -m http.server 8000"
+  },
+  "keywords": ["mining", "minerals", "copper", "gold", "pakistan"],
+  "author": "Abbas Enterprises",
+  "license": "MIT"
+}
